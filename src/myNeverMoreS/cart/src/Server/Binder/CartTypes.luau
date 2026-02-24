@@ -15,13 +15,18 @@ export type CartDriver = {
 	_springs: { Instance },
 	_driver: Instance,
 	_seat: Seat,
+	Inputs: Configuration,
+	_steeringRack: PrismaticConstraint,
+
+	lastOnTrack: number,
 
 	_maid: typeof(Maid.new()),
 
 	new: (cart: Model, serviceBag: any) -> { self: ControllerBase },
 	update: (self: CartDriver, throttle: number) -> (),
 	getController: (self: CartDriver, controllerName: controllerName) -> any,
-
+	Start: (self: CartDriver) -> any,
+	getChassisForwardSpeed: (self: CartDriver) -> number,
 	_particleEffectsController: ControllersTypes.ParticleEffectsController,
 	_soundEffectsController: ControllersTypes.SoundEffectsController,
 	_throttleController: ControllersTypes.ThrottleController,

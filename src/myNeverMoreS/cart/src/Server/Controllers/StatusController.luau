@@ -1,5 +1,7 @@
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
+local CartTypes = require(ReplicatedStorage.Nevermore.Custom.cart.src.Server.Binder.CartTypes)
 local AbstractController = require(script.Parent.AbstractController)
 local ControllersTypes = require(script.Parent.ControllersTypes)
 
@@ -42,24 +44,19 @@ function StatusController.vacate(self: ControllersTypes.StatusController)
 	self._seat.Disabled = true
 end
 
-function StatusController.init(self: ControllersTypes.StatusController)
+function StatusController.init(self: ControllersTypes.StatusController, cart: CartTypes.CartDriver)
 	local occupantCon = self._seat:GetPropertyChangedSignal("Occupant"):Connect(function()
 		local currentOccupant = self._seat.Occupant
-		if currentOccupant then
-			self.CurrentPlayer = Players:GetPlayerFromCharacter(currentOccupant.Parent)
+		if not currentOccupant then
+			print(currentOccupant)
+			return
 		end
-		if self.CurrentPlayer then
-			local LocalCartUI = script:WaitForChild("LocalCartUI")
-			local CartDriverModule = script:WaitForChild("CartDriverModule")
-
-			local playerGui = self.CurrentPlayer:FindFirstChild("PlayerGui") :: PlayerGui
-			if not playerGui:FindFirstChild("LocalCartUI") then
-				local localScript = LocalCartUI:Clone()
-				localScript.Disabled = false
-				CartDriverModule:Clone().Parent = localScript
-				localScript.Parent = playerGui
-			end
-		end
+		local currentPlayer = Players:GetPlayerFromCharacter(currentOccupant.Parent)
+		
+		game.ReplicatedStorage.RemoteEvents.CartsOwner:FireClient(currentPlayer, {cart = self._cart})
+		self.CurrentPlayer = currentPlayer
+		
+		cart:Start()
 	end)
 
 	self._maid:GiveTask(occupantCon)

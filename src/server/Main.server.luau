@@ -36,6 +36,7 @@ end)
 serviceBag:GetService(AttacksBinders)
 ----- ------------------------ START SERVICEBAG -----------------------------
 serviceBag:Init()
+
 serviceBag:Start()
 _G.FistBag = nil
 _G.ServiceBag = serviceBag

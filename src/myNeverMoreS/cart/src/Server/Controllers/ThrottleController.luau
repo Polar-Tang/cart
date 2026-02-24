@@ -11,13 +11,20 @@ ThrottleController.__index = ThrottleController
 function ThrottleController.new(config: ControllersTypes.ControllConstructor): ControllersTypes.ThrottleController
 	local self = setmetatable(AbstractController.new(config), ThrottleController) :: any
 
-	self.Throttle = self._cart:WaitForChild("Throttle")
+	local Throttle = Instance.new("IntValue", self._cart)
+	Throttle.Name = "Throttle"
+	
+	self.Throttle = Throttle
 
 	return self
 end
 
 function ThrottleController.SetThrottle(self: ControllersTypes.ThrottleController, throttle)
 	self.Throttle.Value = math.clamp(throttle, -1.0, 1.0)
+end
+
+function ThrottleController.GetThrottle(self: ControllersTypes.ThrottleController)
+	return self.Throttle
 end
 
 function ThrottleController.init(self: ControllersTypes.ThrottleController, cart: CartTypes.CartDriver)

@@ -5,7 +5,7 @@ export type ControllConstructor = {
 
 export type ControllerBase = {
 	-- ===== Attack-specific state =====
-	cart: Model,
+	_cart: Model,
 	_maid: any,
 	_root: BasePart,
 	_seat: Seat,
